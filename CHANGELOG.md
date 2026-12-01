@@ -4,6 +4,25 @@ Every published version is listed here with its digest.
 A digest names both architectures of a version at once, `linux/amd64` and
 `linux/arm64`, and it is what a workflow should pin.
 
+## 0.2.0
+
+```text
+ghcr.io/kdominic89/madr-check@sha256:9a43142724a448422d145a1695ff6adbbb7a9fab665a70c2c62b37ed727ab854
+```
+
+- `index write` leaves a page named `index.md` alone that it did not write,
+  and names it.
+  0.1.1 wrote its index over it.
+- A list of the records counts as an index kept by hand, as a table does:
+  it is left alone and named, and no index is started beside it.
+  0.1.1 started one.
+- Links, link definitions and code are read by a Markdown parser,
+  no longer line by line.
+  A paragraph with more bracketed labels without a definition than are read
+  one by one is a finding.
+- The examples in the README name a version:
+  the image never had a `latest` tag.
+
 ## 0.1.1
 
 ```text

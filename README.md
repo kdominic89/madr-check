@@ -10,11 +10,13 @@ Run it in the repository whose records you want checked:
 
 ```sh
 docker run --rm --network none --volume "$PWD:/work:ro" \
-  ghcr.io/kdominic89/madr-check validate docs/decisions
+  ghcr.io/kdominic89/madr-check:0.2.0 validate docs/decisions
 ```
 
 Every finding names its file and line.
 Any finding is a non-zero exit, so the same line works as a pull request check.
+
+Name a version, as above: the image has no `latest` tag.
 
 ## Commands
 
@@ -33,15 +35,17 @@ because the program in the image does not run as you:
 ```sh
 docker run --rm --network none --user "$(id -u):$(id -g)" \
   --volume "$PWD:/work" \
-  ghcr.io/kdominic89/madr-check index write docs/decisions
+  ghcr.io/kdominic89/madr-check:0.2.0 index write docs/decisions
 ```
 
 Text you wrote around the index table is kept as it is.
-An index somebody keeps by hand is left alone and named,
-and no second one is started beside it.
+An index somebody keeps by hand, as a table or as a list of the records,
+is left alone and named, and no second one is started beside it.
 
 A directory that has no index yet gets one started, `index.md` and
 `index.json`, where its profile has one: `doka` and `ai-devops`, not `madr`.
+A page that already has the name `index.md` and was not written by this
+program is left alone and named, whatever it holds.
 No index is written from records that do not satisfy their profile;
 the command then exits 1 and names what is wrong.
 
